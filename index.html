@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Банк несиелерін талдау</title>
+<meta name="claude:search" content="Қаржылық сауаттылық пәні бойынша студенттік жоба сайты: Қазақстандағы коммерциялық банктердің несиелік өнімдерін талдау. Несие калькуляторы, қарыз жүктемесін тексеру, сауалнама нәтижелерінің диаграммалары, шағын тест және дереккөз сілтемелері бар. Көк-ақ түсті, бір беттік лендинг сайт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mute:light-dark(#4a5d75,#9fb3c8);
+--sky:light-dark(#4fb3e8,#123a5c);--skyt:light-dark(#10223a,#e8f1fa);--soft:light-dark(#eaf5fc,#102236);
+--card:light-dark(#ffffff,#10223a);--line:light-dark(#d3e3ef,#24405e);--org:#ff7a1a;--orgt:light-dark(#c4510a,#ffa060);
+--blue:light-dark(#1b6fa8,#4fb3e8);--red:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.deep{background:#10223a;color:#e8f1fa}
+.deep p,.deep li{color:#c9d8e8}
+.lead{font-size:18px;color:var(--mute)}
+.small{font-size:13.5px;color:var(--mute)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+/* nav */
+nav{position:relative;z-index:5;background:var(--ink);color:var(--bg)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap;opacity:.85}
+nav a:hover,nav a.on{opacity:1;background:color-mix(in srgb,var(--bg) 14%,transparent)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+/* hero */
+.hero{background:var(--sky);color:var(--skyt)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-weight:600;font-size:15px;margin-bottom:14px;opacity:.85}
+.hero p{font-size:18px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin-top:22px}
+.meta b{font-weight:600}
+.calc{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 18px 40px -18px rgba(16,34,58,.45)}
+.calc h3{margin-bottom:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:14.5px;font-weight:500}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.field{margin-top:14px}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:500}
+.field label output,.field label span{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--org);margin:0}
+input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 12px}
+.res div{border-top:2px solid var(--line);padding-top:8px}
+.res small{display:block;font-size:13px;color:var(--mute)}
+.res b{font:700 clamp(18px,2vw,22px)/1.2 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res .hot b{color:var(--orgt)}
+.stackbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.stackbar i{display:block;transition:width .4s}
+#chart{width:100%;height:150px;display:block;margin-top:12px}
+@media(max-width:480px){.res{grid-template-columns:minmax(0,1fr)}}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig b{display:block;font:700 clamp(30px,4vw,48px)/1 "Inter Tight",Inter,sans-serif;color:#fff}
+.fig em{font-style:normal;color:var(--org);font-weight:600}
+.fig span{display:block;margin-top:8px;color:#c9d8e8;font-size:15px}
+/* grids */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:12px 14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--skyt);font-weight:700}
+.goal{font-size:clamp(19px,2vw,23px);line-height:1.45;font-weight:500;border-left:4px solid var(--org);padding-left:18px;max-width:none}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:var(--line)}
+.tl div{position:relative;padding:44px 18px 0 0}
+.tl div::before{content:"";position:absolute;top:6px;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--sky)}
+.tl div.now::before{border-color:var(--org)}
+.tl b{display:block;font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin-bottom:6px}
+.tl p{font-size:15px;color:var(--mute)}
+.mini{display:flex;align-items:end;gap:10px;height:70px;margin:8px 0 6px}
+.mini i{display:block;width:34px;background:var(--sky);border-radius:4px 4px 0 0}
+.mini i+i{background:var(--org)}
+.tl .mini::before{display:none}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr)}.tl::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto}.tl>div{padding:0 0 22px 40px}.tl>div::before{top:2px}}
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:960px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.prin{grid-template-columns:minmax(0,1fr)}}
+.prin div{background:var(--card);border-radius:14px;padding:16px;border:1.5px solid var(--line);transition:transform .2s,border-color .2s}
+.prin div:hover{transform:translateY(-3px);border-color:var(--sky)}
+.prin b{display:block;font:700 18px/1.2 "Inter Tight",Inter,sans-serif;margin-bottom:6px}
+.prin p{font-size:15px;margin:0;color:var(--mute)}
+/* products */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:960px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.prods{grid-template-columns:minmax(0,1fr)}}
+.prod{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line)}
+.prod svg{width:44px;height:44px}
+.prod h3{margin:0}
+.prod p{font-size:15px;margin:0}
+.pc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:14.5px}
+.pc span{padding-left:22px;position:relative}
+.pc span::before{position:absolute;left:0;font-weight:700}
+.pc .plus::before{content:"+";color:var(--blue)}
+.pc .minus::before{content:"−";color:var(--orgt)}
+.prod button{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px}
+.prod button:hover{background:var(--org);color:#10223a}
+/* banks */
+.banks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:1000px){.banks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.banks{grid-template-columns:minmax(0,1fr)}}
+.bank{border-radius:16px;padding:20px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.bank .mono{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font:700 22px "Inter Tight",Inter,sans-serif}
+.bank h3{margin:0}
+.bank p{font-size:15px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.bank a{margin-top:auto;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bank a:hover{text-decoration:underline}
+/* factors + check */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.facts b{display:block;margin-bottom:4px}
+.facts p{font-size:14.5px;margin:0;color:var(--mute)}
+.check{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,28px);border:1.5px solid var(--line);align-self:start}
+@media(min-width:861px){.check{position:sticky;top:80px}}
+.gauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,var(--sky) 0 30%,#ffc163 30% 50%,var(--red) 50% 100%);margin:18px 0 8px}
+.gauge i{position:absolute;top:-6px;width:4px;height:30px;background:var(--ink);border-radius:2px;transition:left .4s;transform:translateX(-2px)}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.verdict{margin-top:14px;padding:14px;border-radius:12px;background:var(--soft);font-weight:500}
+.verdict b{font:700 28px/1.1 "Inter Tight",Inter,sans-serif;display:block;margin-bottom:4px}
+/* survey */
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--card)}
+.seg button{min-height:40px;padding:6px 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600;font-size:14.5px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:960px){.qs{grid-template-columns:minmax(0,1fr)}}
+.q{background:var(--card);border-radius:16px;padding:18px}
+.q h3{font-size:17px}
+.row{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+.row .tr{background:var(--soft);border-radius:6px;height:26px;position:relative}
+.row .tr i{display:block;height:100%;border-radius:6px;background:var(--sky);transition:width .5s}
+.row .tr i.top{background:var(--org)}
+.row .tr span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-weight:600;font-size:13.5px;font-variant-numeric:tabular-nums}
+.big .row{grid-template-columns:minmax(120px,42%) minmax(0,1fr)}
+.big .row .tr{height:32px}
+.insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:760px){.insight{grid-template-columns:minmax(0,1fr)}}
+.insight div{border-top:3px solid var(--org);padding-top:10px}
+.insight b{font:700 30px/1.1 "Inter Tight",Inter,sans-serif;display:block}
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.qz{background:#16304f;border-radius:16px;padding:18px}
+.qz h3{font-size:17px;color:#fff}
+.qz button{display:block;width:100%;text-align:left;min-height:44px;margin-top:8px;padding:10px 14px;border-radius:10px;border:1.5px solid #2f5277;background:transparent;color:#e8f1fa;font-size:15px}
+.qz button:hover:not(:disabled){border-color:#4fb3e8}
+.qz button.ok{background:#4fb3e8;border-color:#4fb3e8;color:#10223a;font-weight:600}
+.qz button.no{background:#5a2330;border-color:#ff6b6b}
+.qz button:disabled{cursor:default}
+.qz .why{font-size:14px;margin:10px 0 0;color:#c9d8e8;display:none}
+.qz.done .why{display:block}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}
+.score b{font:700 40px/1 "Inter Tight",Inter,sans-serif;color:#fff}
+.score button{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--org);color:#10223a;font-weight:700}
+/* conclusion */
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+@media(max-width:600px){.recs{grid-template-columns:minmax(0,1fr)}}
+.recs div{background:var(--soft);border-radius:14px;padding:16px}
+.recs b{display:block;margin-bottom:4px;color:var(--orgt)}
+.recs p{margin:0;font-size:15px}
+ol.refs{padding-left:22px;margin:0;display:grid;gap:10px}
+ol.refs li{padding-left:4px}
+ol.refs a{overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14.5px}
+footer p{margin:0;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.prin div:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Бөлімдер"><div class="scroll">
+<a href="#top">Калькулятор</a><a href="#kirispe">Кіріспе</a><a href="#maksat">Мақсат</a><a href="#tarih">Тарих</a><a href="#mani">Несие мәні</a><a href="#onimder">Өнімдер</a><a href="#banktar">Банктер</a><a href="#faktorlar">Факторлар</a><a href="#zertteu">Зерттеу</a><a href="#test">Тест</a><a href="#korytyndy">Қорытынды</a><a href="#adebiet">Әдебиеттер</a>
+</div></nav>
+
+<header class="hero band" id="top">
+<div class="wrap">
+<div>
+<div class="kicker">Қаржылық сауаттылық · Ғылыми жоба · 2026</div>
+<h1>Коммерциялық банктердің несиелік өнімдерін талдау</h1>
+<p>Несие алмас бұрын тек ай сайынғы төлемге емес, несиенің толық құнына, жылдық тиімді сыйақы мөлшерлемесіне (ЖТСМ) және өз төлем қабілетіңізге қараңыз. Калькулятормен артық төлемді өзіңіз есептеп көріңіз.</p>
+<div class="meta">
+<b>Университет</b><span>Петр Поспелов атындағы Қарағанды медицина университеті</span>
+<b>Кафедра</b><span>Қазақстан тарихы және әлеуметтік-саяси пәндер</span>
+<b>Орындағандар</b><span>Бескемпирова Мадина, Бердиқожа Ерасыл, Бердибаева Арайлым, Тойшибек Назира</span>
+<b>Топ</b><span>2-009, педиатрия</span>
+<b>Тексерген</b><span>ассистент-профессор Б. Б. Рысбекова</span>
+</div>
+</div>
+
+<div class="calc" aria-label="Несие калькуляторы">
+<h3>Несие калькуляторы</h3>
+<div class="small">Аннуитетті (тең) төлем бойынша есеп. Мөлшерлемелер — мысал үшін, нақтысын банктен тексеріңіз.</div>
+<div class="presets" id="presets"></div>
+<div class="field"><label for="amt">Несие сомасы <output id="amtO"></output></label><input type="range" id="amt" min="100000" max="60000000" step="50000"></div>
+<div class="field"><label for="rate">Жылдық мөлшерлеме <output id="rateO"></output></label><input type="range" id="rate" min="0" max="45" step="0.5"></div>
+<div class="field"><label for="term">Мерзімі <output id="termO"></output></label><input type="range" id="term" min="3" max="300" step="1"></div>
+<div class="res">
+<div><small>Ай сайынғы төлем</small><b id="pay"></b></div>
+<div><small>Барлығы қайтарасыз</small><b id="tot"></b></div>
+<div class="hot"><small>Артық төлем</small><b id="over"></b></div>
+</div>
+<div class="stackbar" aria-hidden="true"><i id="sbP" style="background:var(--blue)"></i><i id="sbI" style="background:var(--org)"></i></div>
+<div class="small" id="sbL" style="margin-top:6px"></div>
+<svg id="chart" role="img" aria-label="Ай сайынғы төлемнің құрамы: пайыз бөлігі мен негізгі қарыз бөлігі"></svg>
+</div>
+</div>
+</header>
+
+<section class="deep band" aria-label="Негізгі көрсеткіштер">
+<div class="wrap">
+<div class="figs">
+<div class="fig"><b>24,8 трлн ₸</b><span>халыққа берілген кредиттер, 2025 ж. <em>+19,8%</em></span></div>
+<div class="fig"><b>16,7 трлн ₸</b><span>оның ішінде тұтынушылық кредиттер <em>+21%</em></span></div>
+<div class="fig"><b>74</b><span>адам электрондық сауалнамаға қатысып, 19 сұраққа жауап берді</span></div>
+<div class="fig"><b>64,9%</b><span>респонденттің несие алуға ниеті жоқ — сақтық басым</span></div>
+</div>
+<p class="small" style="color:#9fb3c8;margin-top:22px">Дереккөз: ҚР Қаржы нарығын реттеу және дамыту агенттігі, 2025 жылдың қорытындысы; жоба авторларының сауалнамасы.</p>
+</div>
+</section>
+
+<section class="band" id="kirispe">
+<div class="wrap two">
+<div>
+<h2>Кіріспе: несие — пайдалы құрал, бірақ толық құнын білу керек</h2>
+<p>Коммерциялық банктер экономиканың қаржылық инфрақұрылымында маңызды рөл атқарады: бос ақша қаражатын айналымға енгізеді, төлем жүйелерінің жұмысын қамтамасыз етеді және экономикалық белсенділікті қолдайды. Олардың негізгі қызметтерінің бірі — несиелеу. Банктердің қызметі мен операциялары Қазақстан Республикасының банк заңнамасымен реттеледі.</p>
+<p>Несиелік өнімдер — белгілі бір шарттар негізінде жеке және заңды тұлғаларға ұсынылатын қарыз қаражатының түрлері: тұтынушылық несие, ипотека, автонесие, кәсіпкерлік несие және т.б. Әр өнімнің пайыздық мөлшерлемесі, мерзімі, бастапқы жарнасы, комиссиясы, кепіл талаптары және өтеу тәртібі әртүрлі. Несиенің нақты құнын салыстыруға мүмкіндік беретін басты көрсеткіш — жылдық тиімді сыйақы мөлшерлемесі (ЖТСМ).</p>
+<p>Кейбір азаматтар тек ай сайынғы төлемге қарап, ЖТСМ-ді, сақтандыру мен қосымша шығындарды, айыппұл шарттарын және жалпы қайтарылатын соманы ескермейді. Бұл қарыз жүктемесінің артуына және төлем қабілетінің төмендеуіне әкелуі мүмкін. Сондықтан жобада несие өнімдерінің түрлері, банктердің ұсыныстары және таңдау кезінде ескерілетін көрсеткіштер қарастырылады.</p>
+</div>
+<div>
+<h2>Өзектілігі</h2>
+<p>Қаржы нарығын реттеу және дамыту агенттігінің мәліметінше, 2025 жылдың қорытындысында халыққа берілген кредиттер 19,8%-ға өсіп, 24,8 трлн теңгеге жеткен, оның ішінде тұтынушылық кредиттер 21%-ға артып, 16,7 трлн теңгені құраған. Бұл халықтың несие өнімдерін белсенді пайдаланатынын көрсетеді.</p>
+<p>Екінші фактор — банк қызметтерінің цифрлануы. Мобильді қосымша арқылы несие бірнеше минутта рәсімделеді. Бұл ыңғайлы, бірақ азаматтар шарттарды толық оқымай, асығыс шешім қабылдауы мүмкін.</p>
+<p>Ұлттық Банк кредит, бөліп төлеу, инфляция, инвестиция және қаржылық алаяқтық тақырыптары бойынша арнайы ақпараттық материалдар ұсынады. Демек, қаржылық сауаттылық — тек теория емес, күнделікті өмірде дұрыс шешім қабылдау дағдысы.</p>
+<p>Осылайша, тақырыптың өзектілігі несие нарығының өсуімен, халықтың кредиттік қызметтерді белсенді пайдалануымен және қаржылық сауаттылықты арттыру қажеттілігімен анықталады.</p>
+</div>
+</div>
+</section>
+
+<section class="alt band" id="maksat">
+<div class="wrap two">
+<div>
+<h2>Мақсаты</h2>
+<p class="goal">Қазақстандағы коммерциялық банктердің несиелік өнімдерін жан-жақты зерттеу, олардың түрлері мен шарттарын салыстырмалы түрде талдау, ерекшеліктері мен артықшылықтарын анықтау және несие таңдауда қаржылық сауатты шешім қабылдаудың маңызын көрсету.</p>
+</div>
+<div>
+<h2>Міндеттер</h2>
+<ol class="steps">
+<li>Коммерциялық банктердің қызметін және олардың банк жүйесіндегі рөлін қарастыру.</li>
+<li>Несиенің мәнін, түрлерін және банктердің несиелік өнімдерінің ерекшеліктерін зерттеу.</li>
+<li>Қазақстандағы банктердің несиелік өнімдеріне салыстырмалы талдау жүргізу.</li>
+<li>Несиелік өнімдерді таңдауға әсер ететін негізгі факторларды анықтау.</li>
+<li>Google Forms арқылы сауалнама жүргізіп, респонденттердің хабардарлық деңгейін зерттеу.</li>
+<li>Нәтижелерді талдап, халықтың қаржылық сауаттылығын арттыруға ұсыныстар әзірлеу.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="tarih">
+<div class="wrap">
+<h2>Мәселенің тарихы: несие 20 жылда күнделікті қызметке айналды</h2>
+<div class="tl">
+<div><b>2000 жылдардың басы</b><p>Банктік несиелеу белсенді дами бастады. Банктер кәсіпорындармен қатар жеке тұлғаларға да несие беруді кеңейтті.</p></div>
+<div><b>2002 жыл</b><span class="mini" aria-hidden="true"><i style="height:51%"></i><i style="height:70%"></i></span><p>Ұлттық Банк деректері бойынша жеке тұлғаларға берілген несиелердің үлесі 6,3%-дан 8,7%-ға өсті.</p></div>
+<div><b>Кейінгі жылдар</b><p>Тұтынушылық несие, ипотека, автонесие дамыды. Интернет-банкинг пен мобильді қосымшалар рәсімдеуді жеңілдетті.</p></div>
+<div class="now"><b>Қазіргі кезең</b><p>Банктер арасындағы бәсеке шарттарды жақсартуда. Енді басты мәселе — несиенің нақты құнын, қарыз жүктемесін және тәуекелді дұрыс бағалау.</p></div>
+</div>
+</div>
+</section>
+
+<section class="alt band" id="mani">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>2.1 Несие — қаржы ресурстарын қайта бөлу құралы</h2>
+<p>Несие арқылы уақытша бос ақша қаражаты оған мұқтаж тұлғаларға беріледі, ал банк осы үдерістің негізгі делдалы болады. Несиелік өнімнің негізгі шарттары: сома, пайыздық мөлшерлеме, қайтару мерзімі, төлем кестесі және қарыз алушыға қойылатын талаптар.</p>
+</div>
+<div>
+<p style="margin-top:6px">Несиенің экономикалық маңызы үш бағытта көрінеді: <b>біріншіден</b>, ірі шығынды бірден емес, бөліп төлеуге мүмкіндік береді (техника, жиһаз, тұрғын үй); <b>екіншіден</b>, кәсіпкерлерге өндірісті кеңейтуге, жабдық алуға, айналым қаражатын толықтыруға көмектеседі; <b>үшіншіден</b>, тауарлар мен қызметтерге сұранысты арттырып, экономикалық белсенділікті қолдайды.</p>
+<p>Бүгін несиеге онлайн өтінім беріп, құжаттарды электронды рәсімдеп, төлемді қосымша арқылы жасауға болады.</p>
+</div>
+</div>
+<h3 style="margin-top:18px">Несиелендірудің бес қағидасы</h3>
+<div class="prin">
+<div><b>Қайтарымдылық</b><p>Алынған несие белгіленген мерзімде толық қайтарылуы тиіс.</p></div>
+<div><b>Мерзімділік</b><p>Несие алдын ала келісілген уақыт аралығында өтеледі.</p></div>
+<div><b>Ақылылық</b><p>Қарыз алушы пайдаланған қаражаты үшін пайыз төлейді.</p></div>
+<div><b>Қамтамасыз етілу</b><p>Кейбір несиелер кепіл мүлкімен немесе кепілгер арқылы рәсімделеді.</p></div>
+<div><b>Мақсаттылық</b><p>Кейбір несиелер нақты мақсатқа беріледі: тұрғын үй, көлік, бизнес.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="onimder">
+<div class="wrap">
+<h2>2.2 Негізгі несиелік өнімдер</h2>
+<p class="lead">Әр өнімнің мақсаты, артықшылығы мен тәуекелі әртүрлі. «Есептеу» батырмасы мысал шарттарды жоғарыдағы калькуляторға жүктейді.</p>
+<div class="prods" id="prods"></div>
+</div>
+</section>
+
+<section class="alt band" id="banktar">
+<div class="wrap">
+<h2>2.3 Жетекші банктерді салыстыру</h2>
+<p class="lead">Банктердің ортақ мақсаты — қолжетімді әрі тиімді қызмет көрсету, бірақ өнімдік бағыты мен клиентпен жұмыс тәсілі әртүрлі. Нақты мөлшерлемелер мен ЖТСМ жиі өзгереді, сондықтан оларды банктің ресми сайтынан тексеріңіз.</p>
+<div class="banks" id="banks"></div>
+</div>
+</section>
+
+<section class="band" id="faktorlar">
+<div class="wrap two">
+<div>
+<h2>2.4 Несие халықтың материалдық жағдайына қалай әсер етеді</h2>
+<p>Несие алу — тек қаражатқа қол жеткізу емес, болашақта оны қайтару міндеттемесі. Сондықтан рәсімдеу алдында өз мүмкіндігіңізді бағалау маңызды.</p>
+<div class="facts">
+<div><b>Тұрақты табыс</b><p>Тұрақты жалақы ай сайынғы төлемді уақытында өтеуге мүмкіндік береді; табысы тұрақсыз адамға қиын.</p></div>
+<div><b>Жұмыс орнының тұрақтылығы</b><p>Жұмыссыз қалу немесе табыстың төмендеуі міндеттемені орындауға кері әсер етеді.</p></div>
+<div><b>Отбасының қаржылық жағдайы</b><p>Отбасы мүшелерінің саны, азық-түлік, коммуналдық, білім шығындары төлем мүмкіндігін азайтады.</p></div>
+<div><b>Бұрынғы қарыздар</b><p>Бірнеше несие төлем жүктемесін арттырады; банк кредиттік тарихты тексереді.</p></div>
+<div><b>Тұрғын үй жағдайы</b><p>Баспанасы жоқтар ипотекаға қызығады; жалдау ақысы мен несиені қатар төлеу — қосымша жүктеме.</p></div>
+<div><b>Күтпеген шығындар</b><p>Денсаулық, төтенше жағдайлар адамды несиеге итермелейді — бұл кезде де болашақ төлемді есептеу керек.</p></div>
+<div><b>Психологиялық факторлар</b><p>Жарнама, қоршаған ортаның ықпалы, эмоциялық шешімдер асығыс қарыз алуға әкелуі мүмкін.</p></div>
+<div><b>Қаржылық жастық</b><p>Кемінде 3–6 айлық шығынға тең жинақ күтпеген жағдайда несиесіз шығуға көмектеседі.</p></div>
+</div>
+</div>
+<div class="check" aria-label="Қарыз жүктемесін тексеру">
+<h3>Несиеге дайынсыз ба? Қарыз жүктемесін тексеріңіз</h3>
+<div class="small">Жаңа несие төлемі жоғарыдағы калькулятордан алынады.</div>
+<div class="field"><label for="inc">Ай сайынғы табыс, ₸</label><input type="number" id="inc" min="0" step="10000" inputmode="numeric"></div>
+<div class="field"><label for="exp">Міндетті шығындар (тамақ, коммуналдық, жалдау), ₸</label><input type="number" id="exp" min="0" step="5000" inputmode="numeric"></div>
+<div class="field"><label for="oth">Басқа несиелердің ай сайынғы төлемі, ₸</label><input type="number" id="oth" min="0" step="5000" inputmode="numeric"></div>
+<div class="field"><label>Жаңа несие төлемі <span id="newp"></span></label></div>
+<div class="gauge" aria-hidden="true"><i id="gi"></i></div>
+<div class="gl"><span>0%</span><span>30%</span><span>50%</span><span>100%</span></div>
+<div class="verdict" id="verd"></div>
+<p class="small" style="margin-top:10px">Бағдар: барлық несие төлемі табыстың 30%-ына дейін — қалыпты, 30–50% — сақ болу керек, 50%-дан жоғары — жоғары тәуекел.</p>
+</div>
+</div>
+</section>
+
+<section class="alt band" id="zertteu">
+<div class="wrap">
+<h2>Практикалық талдау: респонденттер несиеге сақ қарайды</h2>
+<p class="lead">Екі әдіс қолданылды: тұрғындармен тікелей сұхбат (алаңдық талдау) және Google Forms арқылы онлайн сауалнама (электрондық талдау). Жауаптар сандық және сапалық тұрғыдан талданды.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:26px">
+<h3 style="margin:0">№1 Алаңдық талдау · сұхбат</h3>
+<div class="seg" role="group" aria-label="Көрсету тәсілі"><button type="button" class="on" data-m="p">Пайыз</button><button type="button" data-m="n">Адам саны</button></div>
+</div>
+<div class="qs" id="s1"></div>
+<p class="small" style="margin-top:10px">Әр сұраққа жауап бергендер саны әртүрлі (8, 5 және 7 адам), сондықтан пайыздар әр сұрақ бойынша жеке есептелген.</p>
+<p>Halyk Bank пен Kaspi Bank қатысушылар арасында кең таралған — бұған мобильді қосымшалардың ыңғайлылығы, аударым мен төлем мүмкіндіктері әсер етуі мүмкін. Кредитке «жақсы» деген жауап тіркелмеген: қатысушылар жоғары мөлшерлеме мен артық төлемнен сақтанады. Несие алғанда ең маңыздысы — төмен пайыз (57,1%).</p>
+
+<h3 style="margin-top:34px">№2 Электрондық талдау · Google Forms, n = 74</h3>
+<div class="q big" id="s2"></div>
+<p class="small" style="margin-top:10px">31,1% — Қазақстандағы несие пайызын «өте жоғары» деп бағалағандар (жоба мәтіні); 55,4% — пайыздарды тым жоғары деп санайтындар (диаграмма). Екеуі сауалнаманың әртүрлі жауап нұсқаларына сәйкес келеді.</p>
+<div class="insight">
+<div><b>82,4%</b>Kaspi Bank-ті қолданады — ең танымал банк.</div>
+<div><b>56,8%</b>несие таңдағанда төмен пайызға, 54,1% банктің сенімділігіне мән береді.</div>
+<div><b>40,5%</b>ұсыныстарды салыстырмайды — қаржылық сауаттылықтың әлсіз тұсы.</div>
+</div>
+</div>
+</section>
+
+<section class="deep band" id="test">
+<div class="wrap">
+<h2 style="color:#fff">Өзіңізді тексеріңіз: несие бойынша шағын тест</h2>
+<p>Жауапты таңдаңыз — бірден түсіндірме шығады.</p>
+<div class="quiz" id="quiz"></div>
+<div class="score"><b id="sc">0 / 6</b><span id="scT" style="color:#c9d8e8">Әлі жауап берілмеді</span><button type="button" id="again">Қайта бастау</button></div>
+</div>
+</section>
+
+<section class="band" id="korytyndy">
+<div class="wrap two">
+<div>
+<h2>Қорытынды</h2>
+<p>Коммерциялық банктердің несиелік өнімдері — экономикалық жүйенің маңызды бөлігі: олар халықтың қажеттіліктерін қанағаттандыруға, кәсіпкерлікті дамытуға және экономикалық белсенділікті арттыруға мүмкіндік береді.</p>
+<p>Жұмыста банктердің қызметі, несие түсінігі, қағидалары және өнімдердің құрылымы қарастырылды. Жеке тұлғаларға тұтынушылық, ипотекалық, автонесие мен кредиттік карталар, ал кәсіпкерлерге бизнесті дамытуға арналған несиелер ұсынылады; несие кепілмен, кепілсіз және кепілгер арқылы беріледі.</p>
+<p>Банктердің ұсыныстары сомасы, мөлшерлемесі, ЖТСМ-і, мерзімі, бастапқы жарнасы және қосымша талаптары бойынша ерекшеленеді. Сондықтан тек пайызға емес, несиенің жалпы құнына және шарттың барлық талаптарына назар аудару қажет.</p>
+<p>Несие алу шешіміне материалдық, әлеуметтік және психологиялық факторлар әсер етеді. Несиені дұрыс таңдау, мүмкіндікті алдын ала бағалау және төлем жауапкершілігін түсіну жеке адамның да, отбасының да қаржылық тұрақтылығын сақтайды.</p>
+</div>
+<div>
+<h2>Ұсыныстар</h2>
+<div class="recs">
+<div><b>Икемді өнімдер</b><p>Халықтың табыс деңгейіне сай несие мерзімі мен төлем кестесін таңдау мүмкіндігін кеңейту.</p></div>
+<div><b>Қаржылық сауаттылық</b><p>Банктер клиенттерге несиенің артықшылығы мен тәуекелін түсіндіретін ақпараттық жұмыс жүргізуі керек.</p></div>
+<div><b>Шағын және орта бизнес</b><p>Кәсіпкерлікке арналған несие бағдарламаларын дамыту экономикалық өсуді қолдайды.</p></div>
+<div><b>Цифрлық қауіпсіздік</b><p>Онлайн несие дамыған сайын жеке деректерді қорғау мен алаяқтықтың алдын алуды күшейту.</p></div>
+</div>
+<p style="margin-top:16px">Несиелік өнімдердің тиімділігі тек банктің табысымен емес, клиенттің қаржылық тұрақтылығымен де бағалануы тиіс.</p>
+</div>
+</div>
+</section>
+
+<section class="alt band" id="adebiet">
+<div class="wrap">
+<h2>Қолданылған әдебиеттер</h2>
+<ol class="refs">
+<li>Жағымсыз салдарсыз банктен қалай кредит алуға болады. GOV.KZ, 06.02.2025. <a href="https://www.gov.kz/situations/422/1030" target="_blank" rel="noopener">gov.kz/situations/422/1030</a></li>
+<li>Национальный Банк Республики Казахстан. Кредиты экономике в расширенном определении. <a href="https://nationalbank.kz/ru/news/kredity-ekonomike-v-rasshirennom-opredelenii" target="_blank" rel="noopener">nationalbank.kz</a></li>
+<li>Halyk Finance. Потребительские кредиты: аналитический материал. <a href="https://halykfinance.kz/download/files/analytics/Potrebkredity.pdf" target="_blank" rel="noopener">halykfinance.kz (PDF)</a></li>
+<li>Национальный Банк Республики Казахстан. Кредиты банковского сектора экономике. <a href="https://nationalbank.kz/ru/news/kredity-bankovskogo-sektora-ekonomike" target="_blank" rel="noopener">nationalbank.kz</a></li>
+<li>ҚР Қаржы нарығын реттеу және дамыту агенттігі. Қаржы нарығы бойынша ақпараттық және нормативтік материалдар. <a href="https://www.gov.kz/org/ardfm/documents/details/1012899?lang=kk" target="_blank" rel="noopener">gov.kz/org/ardfm</a></li>
+<li>«24KZ» ақпарат агенттігі. Жаңалықтар және талдау материалдары. <a href="https://24.kz/kz" target="_blank" rel="noopener">24.kz</a></li>
+<li>Tengrinews.kz. Финансовая грамотность: что казахстанцам нужно знать о кредитах. <a href="https://tengrinews.kz/article/finansovaya-gramotnost-kazahstantsam-nujno-znat-kreditah-3008/" target="_blank" rel="noopener">tengrinews.kz</a></li>
+<li>BAQ.KZ. Кредитный портфель банков Казахстана вырос до 44,7 трлн тенге. <a href="https://rus.baq.kz/kreditnyy-portfel-bankov-kazahstana-vyros-do-447-trln-tenge-320037693/" target="_blank" rel="noopener">rus.baq.kz</a></li>
+</ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>«Коммерциялық банктердің несиелік өнімдерін талдау» — Қаржылық сауаттылық пәні бойынша жоба</p>
+<p>2-009 педиатрия тобы · Қарағанды, 2026</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(n));
+const tg=n=>fmt(n)+' ₸';
+const months=m=>{const y=Math.floor(m/12),r=m%12;return (y?y+' жыл':'')+(y&&r?' ':'')+(r?r+' ай':'')};
+
+/* products */
+const ico={
+cons:'<rect x="6" y="14" width="36" height="24" rx="4"/><path d="M14 14v-3a10 10 0 0 1 20 0v3"/>',
+home:'<path d="M6 22 24 8l18 14"/><path d="M11 19v20h26V19"/><rect x="20" y="27" width="8" height="12"/>',
+car:'<path d="M8 30l4-11h24l4 11"/><rect x="5" y="30" width="38" height="8" rx="3"/><circle cx="14" cy="39" r="3"/><circle cx="34" cy="39" r="3"/>',
+biz:'<rect x="6" y="16" width="36" height="24" rx="3"/><path d="M18 16v-5h12v5M6 26h36"/>',
+card:'<rect x="5" y="12" width="38" height="25" rx="4"/><path d="M5 19h38M11 30h10"/>',
+phone:'<rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/><path d="M19 20l4 4 7-8"/>'};
+const prods=[
+{k:'cons',n:'Тұтынушылық несие',d:'Тұрмыстық техника, жиһаз, жөндеу немесе басқа жеке қажеттіліктерге беріледі. Рәсімдеу жеңіл, көбіне онлайн.',p:'Қажетті затты кейінге қалдырмай алуға болады',m:'Пайыз салдарынан тауардың нақты құны өседі',a:1000000,r:24,t:24},
+{k:'home',n:'Ипотекалық несие',d:'Тұрғын үй сатып алуға немесе салуға берілетін ұзақ мерзімді несие; үй кепілге қойылады. Коммерциялық банктер мен мемлекеттік бағдарламалар арқылы беріледі.',p:'Үйді толық сомасын бірден төлемей алуға болады; бастапқы жарна жоғары болса, қарыз азаяды',m:'Ұзақ мерзім ай сайынғы төлемді азайтқанымен, жалпы артық төлемді арттырады',a:20000000,r:16,t:180},
+{k:'car',n:'Автокредит',d:'Жаңа немесе пайдаланылған көлік сатып алуға арналған мақсатты несие; көлік көбіне банкке кепіл болады.',p:'Көлікті бірден толық құнын төлемей иеленуге болады',m:'Сақтандыру, техникалық қызмет, жанармай шығындары қосылады',a:7000000,r:20,t:60},
+{k:'biz',n:'Кәсіпкерлік несие',d:'Шағын, орта және ірі бизнеске: жабдық, шикізат, айналым қаражаты, қызметті кеңейту үшін. Банк бизнес-жоспарды және табыс-шығынды бағалайды.',p:'Бизнесті дамытуға қосымша қаржы көзі',m:'Жоспарланған табыс түспесе, кәсіпорынның жағдайы нашарлайды',a:15000000,r:21,t:36},
+{k:'card',n:'Кредиттік карта',d:'Банк белгілеген лимит шегінде қарыз қаражатын пайдалануға мүмкіндік беретін төлем құралы. Жеңілдік кезеңінде уақытында қайтарса, пайыз төленбеуі мүмкін.',p:'Қажет кезде пайдаланып, қайта толықтыруға болады',m:'Мерзім өтсе, пайыз бен айыппұл есептеледі; шарттар банкке қарай әртүрлі',a:500000,r:30,t:12},
+{k:'phone',n:'Онлайн несие',d:'Мобильді қосымша немесе интернет-платформа арқылы рәсімделеді. Банк табыс пен кредиттік тарихты автоматты түрде бағалайды.',p:'Жылдам, қолжетімді, бөлімшеге барудың қажеті жоқ',m:'Жеңілдігі өз мүмкіндігін есептемей қарыз алуға итермелейді',a:300000,r:35,t:12}];
+$('prods').innerHTML=prods.map((p,i)=>`<article class="prod"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)" aria-hidden="true">${ico[p.k]}</svg><h3>${p.n}</h3><p>${p.d}</p><div class="pc"><span class="plus">${p.p}</span><span class="minus">${p.m}</span></div><button type="button" data-i="${i}">Есептеу: ${tg(p.a)}, ${months(p.t)}</button></article>`).join('');
+
+/* banks */
+const banks=[
+{n:'Kaspi Bank',c:'#e4312b',l:'K',u:'https://kaspi.kz',h:'kaspi.kz',d:'Цифрлық банкингте кең танылған банк. Онлайн несие, бөліп төлеу және төлем қызметтері Kaspi.kz қосымшасы арқылы көрсетіледі.',t:['Онлайн несие','Бөліп төлеу','Жылдам рәсімдеу']},
+{n:'Halyk Bank',c:'#0b8f6a',l:'H',u:'https://halykbank.kz',h:'halykbank.kz',d:'Қазақстанның ірі банктерінің бірі. Тұтынушылық және ипотекалық несие, автокредит, ал заңды тұлғаларға бизнесті қаржыландыру ұсынады.',t:['Ипотека','Автокредит','Корпоративтік клиенттер']},
+{n:'ForteBank',c:'#9b1b4f',l:'F',u:'https://fortebank.com',h:'fortebank.com',d:'Ірі әмбебап банктердің бірі. Жеке тұлғаларға тұтынушылық несие, ипотека мен автокредит, шағын және орта бизнеске несие ұсынады; өтінімді қосымша арқылы беруге болады.',t:['Тұтынушылық несие','ШОБ несиелері','Мобильді қосымша']},
+{n:'Freedom Bank',c:'#1e7d3c',l:'F',u:'https://bankffin.kz',h:'bankffin.kz',d:'Цифрлық қаржы қызметтерін дамытуға бағытталған банк. Жеке тұлғаларға несие, ипотека және басқа да қызметтерді онлайн форматта ұсынады.',t:['Цифрлық формат','Ипотека','Онлайн қызмет']}];
+$('banks').innerHTML=banks.map(b=>`<article class="bank"><div class="mono" style="background:${b.c}" aria-hidden="true">${b.l}</div><h3>${b.n}</h3><p>${b.d}</p><div class="tags">${b.t.map(t=>`<span>${t}</span>`).join('')}</div><a href="${b.u}" target="_blank" rel="noopener">Ресми сайт: ${b.h} ↗</a></article>`).join('');
+
+/* calculator */
+const A=$('amt'),R=$('rate'),T=$('term');
+let st={a:2000000,r:22,t:36};
+try{const s=JSON.parse(localStorage.getItem('kredit-calc')||'null');if(s&&s.a)st=s}catch(e){}
+const presets=[{n:'Тұтынушылық',i:0},{n:'Ипотека',i:1},{n:'Автокредит',i:2},{n:'Кредиттік карта',i:4}];
+$('presets').innerHTML=presets.map(p=>`<button type="button" class="chip" data-i="${p.i}">${p.n}</button>`).join('');
+let monthly=0;
+function calc(a,r,n){const i=r/1200;return i?a*i/(1-(1+i)**(-n)):a/n}
+const svg=$('chart');
+function draw(){
+ const w=svg.clientWidth||400,h=150,pad=4,n=st.t,i=st.r/1200,pm=monthly;
+ let bal=st.a;const pp=[];
+ for(let k=0;k<n;k++){const it=bal*i;pp.push(pm-it);bal-=pm-it}
+ const x=k=>pad+(w-2*pad)*k/Math.max(n-1,1),y=v=>h-18-(h-34)*v/(pm||1);
+ let p1=`M${x(0)},${y(0)}`;
+ for(let k=0;k<n;k++)p1+=`L${x(k)},${y(pp[k])}`;
+ p1+=`L${x(n-1)},${y(0)}Z`;
+ let top=`M${x(0)},${y(pp[0])}`;for(let k=1;k<n;k++)top+=`L${x(k)},${y(pp[k])}`;
+ const p2=top+`L${x(n-1)},${y(pm)}L${x(0)},${y(pm)}Z`;
+ const iy=y((pp[0]+pm)/2),py=y(pp[n-1]/2);
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=`<path d="${p1}" fill="var(--blue)" opacity=".9"/><path d="${p2}" fill="var(--org)" opacity=".85"/>`+
+ (st.r>0?`<text x="${pad+8}" y="${Math.min(iy,h-40)+5}" font-size="13" font-weight="600" fill="#10223a">Пайыз бөлігі</text>`:'')+
+ `<text x="${w-pad-8}" y="${Math.max(py,y(pm)+30)+5}" font-size="13" font-weight="600" fill="#fff" text-anchor="end">Негізгі қарыз бөлігі</text>`+
+ `<text x="${pad}" y="${h-3}" font-size="12" fill="var(--mute)">1-ай</text><text x="${w-pad}" y="${h-3}" font-size="12" fill="var(--mute)" text-anchor="end">${n}-ай</text>`;
+}
+function upd(){
+ st={a:+A.value,r:+R.value,t:+T.value};
+ monthly=calc(st.a,st.r,st.t);const tot=monthly*st.t,ov=tot-st.a;
+ $('amtO').textContent=tg(st.a);$('rateO').textContent=st.r+'%';$('termO').textContent=months(st.t);
+ $('pay').textContent=tg(monthly);$('tot').textContent=tg(tot);$('over').textContent=tg(ov);
+ const pi=st.a/tot*100;$('sbP').style.width=pi+'%';$('sbI').style.width=(100-pi)+'%';
+ $('sbL').textContent=`Негізгі қарыз ${Math.round(pi)}% · пайыз ${Math.round(100-pi)}% — қарыздың әр 100 теңгесіне ${Math.round(ov/st.a*100)} теңге артық төлейсіз`;
+ try{localStorage.setItem('kredit-calc',JSON.stringify(st))}catch(e){}
+ draw();chk();
+}
+function setP(p){A.value=p.a;R.value=p.r;T.value=p.t;upd();
+ document.querySelectorAll('#presets .chip').forEach(c=>c.classList.toggle('on',prods[+c.dataset.i]===p))}
+A.value=st.a;R.value=st.r;T.value=st.t;
+[A,R,T].forEach(el=>el.addEventListener('input',()=>{document.querySelectorAll('#presets .chip').forEach(c=>c.classList.remove('on'));upd()}));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(prods[+b.dataset.i])});
+$('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setP(prods[+b.dataset.i]);$('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+/* debt check */
+const ck={inc:350000,exp:150000,oth:30000};
+try{Object.assign(ck,JSON.parse(localStorage.getItem('kredit-check')||'{}'))}catch(e){}
+function chk(){
+ $('newp').textContent=tg(monthly);
+ const inc=ck.inc||0,debt=ck.oth+monthly,ratio=inc?debt/inc*100:100,left=inc-ck.exp-debt;
+ $('gi').style.left=Math.min(100,ratio)+'%';
+ let lvl,txt;
+ if(ratio<=30){lvl='Қалыпты';txt='Төлем жүктемесі қолайлы деңгейде.'}
+ else if(ratio<=50){lvl='Сақ болыңыз';txt='Жүктеме жоғары: мерзімді ұзарту, соманы азайту немесе бастапқы жарнаны көбейту туралы ойланыңыз.'}
+ else{lvl='Жоғары тәуекел';txt='Табыстың жартысынан астамы несиеге кетеді — мұндай несиені алмаған жөн.'}
+ $('verd').innerHTML=`<b>${Math.round(ratio)}% · ${lvl}</b>${txt} Барлық төлемнен кейін айына <strong>${tg(left)}</strong> қалады${left<0?' — табыс жетпейді':''}.`;
+}
+['inc','exp','oth'].forEach(k=>{$(k).value=ck[k];$(k).addEventListener('input',()=>{ck[k]=Math.max(0,+$(k).value||0);try{localStorage.setItem('kredit-check',JSON.stringify(ck))}catch(e){}chk()})});
+
+/* survey */
+const s1=[
+{q:'1. Қай банкті қолданасыз?',n:8,d:[['Halyk Bank',3],['Kaspi Bank',3],['Freedom Bank',1],['Альбика',1],['ForteBank',0]]},
+{q:'2. Кредитке көзқарасыңыз',n:5,d:[['Орташа',3],['Нашар',2],['Жақсы',0]]},
+{q:'3. Кредит алудағы басты критерий',n:7,d:[['Төмен пайыз',4],['Қажеттілік',2],['Ай сайынғы төлем',1],['Онлайн / жылдам мақұлдау',0],['Құжат аз, кепілсіз',0]]}];
+const s2=[['Уақытылы төлеу маңызды деп санайды',64],['Kaspi Bank пайдаланады',61],['Студенттер үлесі',52],['Несие алмаған / ниеті жоқ',48],['Төмен пайызға мән береді',42],['Пайыздар тым жоғары дейді',41],['Банктің сенімділігіне мән береді',40],['Шарттарды мұқият оқиды',39],['Ұсыныстарды салыстырмайды',30],['Несие пайызын «өте жоғары» деп бағалайды',23],['Қазір несиесі бар',17]];
+let mode='p';
+const pc=(v,n)=>(v/n*100).toFixed(1).replace('.',',')+'%';
+const rows=(d,n)=>{const mx=Math.max(...d.map(x=>x[1]));return d.map(([l,v])=>`<div class="row"><span>${l}</span><div class="tr"><i class="${v===mx&&v>0?'top':''}" style="width:${v/n*100}%"></i><span>${mode==='p'?pc(v,n):v+' адам'}</span></div></div>`).join('')};
+function survey(){
+ $('s1').innerHTML=s1.map(s=>`<div class="q"><h3>${s.q}</h3><div class="small" style="margin:-4px 0 8px">Жауап бергендер: ${s.n} адам</div>${rows(s.d,s.n)}</div>`).join('');
+ $('s2').innerHTML=rows(s2,74);
+}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));survey()});
+survey();
+
+/* quiz */
+const quiz=[
+{q:'Несиенің нақты құнын салыстыруға қай көрсеткіш ең қолайлы?',o:['Ай сайынғы төлем','Жылдық тиімді сыйақы мөлшерлемесі (ЖТСМ)','Несие сомасы'],c:1,w:'ЖТСМ пайызбен қатар комиссия мен қосымша шығындарды да ескереді.'},
+{q:'Жеңілдік кезеңі қай өнімге тән?',o:['Ипотека','Автокредит','Кредиттік карта'],c:2,w:'Жеңілдік кезеңінде қарызды уақытында қайтарса, пайыз төленбеуі мүмкін.'},
+{q:'Ипотека мерзімін ұзартса не болады?',o:['Ай сайынғы төлем азаяды, бірақ артық төлем өседі','Артық төлем азаяды','Ештеңе өзгермейді'],c:0,w:'Калькулятормен тексеріп көріңіз: мерзімді ұзартқанда артық төлем өседі.'},
+{q:'«Ақылылық» қағидасы нені білдіреді?',o:['Несие мерзімінде қайтарылады','Қарыз алушы қаражат үшін пайыз төлейді','Несие нақты мақсатқа беріледі'],c:1,w:'Ақылылық — банк қаражатын пайдаланғаны үшін ақы (пайыз) төлеу.'},
+{q:'Электрондық сауалнамада қай банк ең көп қолданылады?',o:['Halyk Bank','Kaspi Bank','Freedom Bank'],c:1,w:'Респонденттердің 82,4%-ы Kaspi Bank-ті пайдаланады.'},
+{q:'Несие төлемі табыстың қанша бөлігінен асса, тәуекел жоғары?',o:['10%','50%','5%'],c:1,w:'Табыстың жартысынан астамы несиеге кетсе, күнделікті шығынға жетпеуі мүмкін.'}];
+let score=0,ans=0;
+function sc(){$('sc').textContent=score+' / '+quiz.length;
+ $('scT').textContent=ans<quiz.length?(ans?'Жауап берілді: '+ans:'Әлі жауап берілмеді'):score===quiz.length?'Керемет! Сіз қаржылық сауатты қарыз алушысыз.':score>=4?'Жақсы нәтиже — тағы бір рет қайталап шығыңыз.':'Жоба бөлімдерін қайта оқып, тағы көріңіз.'}
+function qr(){score=0;ans=0;
+ $('quiz').innerHTML=quiz.map((q,i)=>`<div class="qz" data-q="${i}"><h3>${i+1}. ${q.q}</h3>${q.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}<p class="why">${q.w}</p></div>`).join('');
+ sc()}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ const box=b.closest('.qz'),q=quiz[+box.dataset.q],j=+b.dataset.j;
+ box.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.c)x.classList.add('ok')});
+ if(j!==q.c)b.classList.add('no');else score++;
+ ans++;box.classList.add('done');sc()});
+$('again').addEventListener('click',qr);
+qr();
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>io.observe(s));
+
+upd();
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
